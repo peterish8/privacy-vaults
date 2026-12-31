@@ -6,6 +6,7 @@ const TIERS=[null,
  {n:12,k:4,dirs:3,hard:.15,frag:0,d:1},{n:14,k:5,dirs:4,hard:.3,frag:0,d:1},{n:16,k:5,dirs:6,hard:.45,frag:0,d:1.3},{n:16,k:6,dirs:8,hard:.6,frag:0,d:1.7},
  {n:17,k:6,dirs:8,hard:.75,frag:2,d:2},{n:18,k:6,dirs:8,hard:.85,frag:4,d:2.3},{n:19,k:7,dirs:8,hard:.95,frag:6,d:2.6},{n:20,k:7,dirs:8,hard:1,frag:9,d:3}];
 const TOP=TIERS.length-1;
+const size=(tier,max)=>Math.min(TIERS[tier].n,max||99); // small screens get a smaller grid, never smaller letters
 const flat=s=>s.replace(/ /g,'').toUpperCase(),turn=s=>[...s].reverse().join('');
 const par=n=>12+n*n*.12; // seconds that a steady player needs for one answer
 
@@ -24,8 +25,8 @@ function find(g,n,w){const o=[];for(const l of lines(n)){if(l.length<w.length)co
 function rude(g,n){const o=[];for(const l of lines(n))for(let i=0;i<l.length;i++){let s='';for(let j=i;j<l.length&&j-i<RLEN;j++){const c=g[l[j]];if(!c)break;s+=c;if(s.length>2&&RUDE.has(hash(s)))o.push(l.slice(i,j+1))}}return o}
 
 // Builds one grid. words = answers without spaces, extra = the secret word. Each appears exactly once.
-function makeGrid(words,extra,tier,seed){
-  const T=TIERS[tier],n=T.n,R=rng(seed),pick=a=>a[Math.floor(R()*a.length)];
+function makeGrid(words,extra,tier,seed,max){
+  const T=TIERS[tier],n=size(tier,max),R=rng(seed),pick=a=>a[Math.floor(R()*a.length)];
   const all=[...words,extra],bag=words.join(''),PLAIN='EEEAAAIIOOTTNNRRSSLLDDCCUUMMPPHHGGBBFFYYWWKVXJQZ';
   for(let t=0;t<600;t++){
     const g=Array(n*n).fill(''),P={},use={};let ok=true;
@@ -63,18 +64,18 @@ function makeGrid(words,extra,tier,seed){
   return null}
 
 // Chooses the questions for the next vault: new ones first, core ideas early, difficulty near the player's level.
-function choose(Q,tier,seen,seed){
+function choose(Q,tier,seen,seed,max){
   const T=TIERS[tier],R=rng(seed),out=[];
-  const rank=Q.map((q,i)=>({i,w:flat(q.a),v:(seen.includes(i)?100+seen.lastIndexOf(i):0)+Math.abs(q.d-T.d)-(q.c?1:0)-(i<2?1.5:0)+R()*.9})).filter(o=>o.w.length<=T.n).sort((a,b)=>a.v-b.v);
+  const rank=Q.map((q,i)=>({i,w:flat(q.a),v:(seen.includes(i)?100+seen.lastIndexOf(i):0)+Math.abs(q.d-T.d)-(q.c?1:0)-(i<2?1.5:0)+R()*.9})).filter(o=>o.w.length<=size(tier,max)).sort((a,b)=>a.v-b.v);
   for(const o of rank){if(out.length==T.k)break;const b=turn(o.w);
     if(out.some(p=>p.w.includes(o.w)||o.w.includes(p.w)||p.w.includes(b)||b.includes(p.w)))continue;out.push(o)}
   return out.map(o=>o.i)}
 
-function makeVault(Q,SECRETS,tier,seen,seed){
+function makeVault(Q,SECRETS,tier,seen,seed,max){
   for(let t=0;t<40;t++){
-    const qs=choose(Q,tier,seen,seed+t),R=rng(seed+t),words=qs.map(i=>flat(Q[i].a));
+    const qs=choose(Q,tier,seen,seed+t,max),R=rng(seed+t),words=qs.map(i=>flat(Q[i].a));
     const extra=SECRETS[Math.floor(R()*SECRETS.length)];if(words.some(w=>w.includes(extra)))continue;
-    const m=makeGrid(words,extra,tier,seed*31+t);if(m)return{tier,qs,extra,...m}}
+    const m=makeGrid(words,extra,tier,seed*31+t,max);if(m)return{tier,qs,extra,...m}}
   throw Error('no grid')}
 
 // A straight line of cells from a towards b, snapped to the nearest of eight directions.
@@ -112,11 +113,11 @@ function points(v,k,x,streak){if(x.how=='shown')return 0;const p=path(v.n,...v.w
   return Math.round(base*(1+fast)*times(streak)*(x.how=='hint'?.5:1)/5)*5}
 const times=s=>1+Math.min(8,Math.max(0,s))*.25;
 function stars(marks,hints){const m=marks.reduce((a,b)=>a+b,0)/marks.length;return !hints&&m>=.62?3:m>=.36?2:1}
-function change(a,b){ // tells the player in words what the next vault does
-  const A=TIERS[a],B=TIERS[b],w=[];
+function change(a,b,max){ // tells the player in words what the next vault does
+  const A={...TIERS[a],n:size(a,max)},B={...TIERS[b],n:size(b,max)},w=[];
   if(b>a){if(B.n>A.n)w.push(`the grid grows to ${B.n} by ${B.n}`);if(A.dirs<=4&&B.dirs>4)w.push('words start running backwards');else if(A.dirs<4&&B.dirs>=4)w.push('a second diagonal joins in');else if(A.dirs<8&&B.dirs==8)w.push('all eight directions are in play');if(!A.frag&&B.frag)w.push('false starts appear')}
   else if(B.n<A.n)w.push(`the grid eases to ${B.n} by ${B.n}`);
   return w}
-const api={DIRS,TIERS,TOP,flat,par,rng,hash,find,rude,makeGrid,makeVault,choose,path,judge,next,grade,adapt,points,times,stars,change};
+const api={DIRS,TIERS,TOP,size,flat,par,rng,hash,find,rude,makeGrid,makeVault,choose,path,judge,next,grade,adapt,points,times,stars,change};
 if(typeof module!='undefined')module.exports=api;else root.Engine=api;
 })(this);

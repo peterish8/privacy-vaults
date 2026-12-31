@@ -34,6 +34,8 @@ python3 -m http.server 8000
 
 To add a question, copy a line in `questions.js` and change it. Answers can have up to 20 letters.
 
+On a phone you can drag across a word or tap its first and last letter. The grid is sized so that its letters stay readable on small screens.
+
 The site runs on GitHub Pages. A push to `main` updates it.
 
 ## Credits

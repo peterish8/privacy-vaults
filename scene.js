@@ -132,10 +132,10 @@ function thumb(i,px=160){ // a still picture of one keepsake for the shelf
  R.getSize(old);R.setPixelRatio(1);R.setSize(px,px,false);R.setClearColor(0,0);const bg=scene.background;R.clear();R.render(s,c);const u=canvas.toDataURL('image/png');R.setPixelRatio(pr);R.setSize(old.x,old.y,false);R.setClearColor(0,1);g.traverse(o=>o.geometry?.dispose());scene.background=bg;wake(200);return u}
 
 /* ---------- camera ---------- */
-const view={x:0,y:0,z:40,lx:0,ly:0},home={x:0,y:0,z:40},tan=Math.tan(Math.PI/12);let W=1,H=1,mode='play',shake=0,sway={x:0,y:0,tx:0,ty:0,on:1},pad={top:60,bottom:170,right:0},ppu=30;
+const view={x:0,y:0,z:40,lx:0,ly:0},home={x:0,y:0,z:40},tan=Math.tan(Math.PI/12);let W=1,H=1,mode='play',shake=0,sway={x:0,y:0,tx:0,ty:0,on:1},pad={top:60,bottom:170,right:0,left:0,tight:0},ppu=30;
 function frame(uw,uh,cy,top,bottom){ // where the camera stands so that uw by uh units fit between the bars
- const h=Math.max(120,H-top-bottom),u=Math.min((W-pad.right)/uw,h/uh,64);const z=H/u/2/tan,py=top+h/2;return{x:pad.right/2/u,y:cy+(py-H/2)/u,z,u}}
-function setHome(){const f=mode=='open'?frame(11.6,11.2,-.1,pad.top,pad.bottom):frame(10.95,13.35,1.2,pad.top,pad.bottom);Object.assign(home,f);ppu=f.u}
+ const h=Math.max(120,H-top-bottom),u=Math.min((W-pad.right-pad.left)/uw,h/uh,64);const z=H/u/2/tan,py=top+h/2;return{x:(pad.right-pad.left)/2/u,y:cy+(py-H/2)/u,z,u}}
+function setHome(){const f=mode=='open'?frame(11.6,11.2,-.1,pad.top,pad.bottom):frame(...[[10.95,13.35,1.2],[10.5,12.7,1.05],[10.5,10.7,0]][pad.tight],pad.top,pad.bottom);Object.assign(home,f);ppu=f.u}
 function resize(w,h,p){W=w;H=h;Object.assign(pad,p);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();setHome();if(mode!='start'&&!flying){view.x=view.lx=home.x;view.y=view.ly=home.y;view.z=home.z}else if(mode=='start')startPose();if(n)drawAtlas(10/n*ppu*R.getPixelRatio()*1.25);wake(300)}
 function startPose(){const wide=W/H>1,z=wide?34:Math.max(40,21/(W/H)/2/tan);Object.assign(view,{x:wide?-19:-11,y:wide?7:9,z:z*(wide&&W/H<2?1.06:.92),lx:wide?Math.min(-6.2,-10.4+(W/H-1.3)*4.6):.3,ly:wide?.8:-5.2})}
 let flying=false;
@@ -152,7 +152,7 @@ function loop(t){if(dead)return;requestAnimationFrame(loop);const raw=t-last;las
  if(document.hidden)return;
  if(now>awake&&!tweens.length)return void(times.length=0);
  for(const w of tweens.slice()){if(now<w.a)continue;const k=Math.min(1,(now-w.a)/Math.max(1,w.ms));w.fn(w.e(k),k);if(k>=1){tweens.splice(tweens.indexOf(w),1);w.ok()}}
- stepTiles(dt);stepShred(dt);if(keepSpin){keep.rotation.y=still?-.35:Math.sin(now*.0011)*.85;keep.position.y=.1+(still?0:Math.sin(now*.002)*.12);wake(100)}
+ stepTiles(dt);stepShred(dt);if(keepSpin){keep.rotation.y=still?-.35:Math.sin(now*.0011)*.85;keep.position.y=.1+(still?0:Math.sin(now*.002)*.12);if(now<keepSpin)wake(100)}
  placeCam(dt);if(shadowOn>0&&key.castShadow){R.shadowMap.needsUpdate=true;shadowOn--}
  R.render(scene,cam);
  if(raw<400){times.push(raw);if(times.length>=50){const s=times.sort((a,b)=>a-b),p=s[25];times=[];api.ms=p;if(p>26&&q>0)setQ(q-1);else if(p>60&&q==0)opt.onSlow?.(p)}}}
@@ -185,7 +185,7 @@ const api={ms:0,wake,refont(){const p=atlasPx;atlasPx=0;if(p)drawAtlas(p)},setQ,
  ripple(){if(still)return;for(let i=0;i<st.length;i++){const t=st[i];if(t.sel||t.busy)continue;tween(420,(e,k)=>{if(!t.sel&&!t.busy){t.tz=Math.sin(Math.PI*k)*.22;moving.add(i)}},'lin',(i%n+Math.floor(i/n))*22).then(()=>{if(!t.sel&&!t.busy)rest(i)})}},
  bolt(i){shake=.2;key.castShadow&&(shadowOn=4);const w=[...BX.keys()].sort(()=>Math.random()-.5).slice(0,9);w.forEach((b,j)=>tween(520,(e,k)=>{boxZ[b]=still?0:Math.sin(Math.PI*k)*.5;putBox(b);shadowOn=2},'lin',j*35));const p=bolts[i].bar.position;burst(p.x,7.2,.6,8,.7,['#ffffff',th.hit],.5);return tween(300,e=>setBolt(i,e),'back')},
  async open(k){ // the big moment
-  setKeep(k);hall.visible=true;keepSpin=1;keep.scale.setScalar(.01);mode='open';setHome();sway.tx=sway.ty=0;shake=.35;
+  setKeep(k);hall.visible=true;keepSpin=now+40000;keep.scale.setScalar(.01);mode='open';setHome();sway.tx=sway.ty=0;shake=.35;
   tween(1500,e=>{inner.intensity=e*42},'io');const cm=moveCam({x:home.x,y:home.y,z:home.z,lx:home.x,ly:home.y},1700);
   await wait(180);tween(900,e=>keep.scale.setScalar(.01+1.34*e),'back',650);for(let i=0;i<4;i++)setTimeout(()=>{if(mode=='open')burst((i-1.5)*2.4,1,-2,42,1.5,[th.hit,'#ffffff',THEMES[(THEMES.indexOf(th)+1)%THEMES.length].wall,th.tile],1.1)},still?0:380+i*170);
   await tween(1500,e=>{hinge.rotation.y=-1.92*e;shadowOn=2},'io');await cm},

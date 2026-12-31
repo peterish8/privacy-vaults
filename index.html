@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy vaults</title>
 <meta name="description" content="A 3D word search about data privacy. Answer the question, find the word, pull back the bolts and open the vault. 60 questions on the GDPR and India's DPDP Act. Free, no sign-up.">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
 <body class="flat">
 <div id="stage"></div>
 <div id="board" hidden>
-  <div id="grid" role="grid" tabindex="0" aria-label="Letter grid. Arrow keys move, Enter marks the first and last letter, Escape cancels."></div>
+  <div id="grid" role="grid" tabindex="0" aria-label="Letter grid. Tap the first letter of the answer, then its last. On a keyboard, arrow keys move, Enter marks and Escape cancels." aria-multiselectable="true"></div>
 </div>
 
 <header id="hud" hidden>
@@ -37,6 +37,8 @@
   <button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <div id="say" role="status"></div>
+<div id="lens" aria-hidden="true"></div>
+<div id="safe"></div>
 
 <section id="card" hidden aria-live="polite">
   <div id="ask"><p id="q"></p><div class="row"><p id="len"></p><button id="hint" class="soft">Hint</button></div></div>
@@ -64,7 +66,7 @@
 
 <dialog id="dlg" aria-labelledby="dlgh">
   <div class="top"><h2 id="dlgh">Menu</h2><button id="shut" class="soft">Close</button></div>
-  <div class="row" id="opts"><button id="snd2" class="soft" aria-pressed="true">Sound on</button><button id="v3d" class="soft" aria-pressed="true">3D view on</button><button id="reset" class="soft">Start over</button></div>
+  <div class="row" id="opts"><button id="snd2" class="soft" aria-pressed="true">Sound on</button><button id="v3d" class="soft" aria-pressed="true">3D view on</button><button id="vib" class="soft" aria-pressed="true" hidden>Vibration on</button><button id="reset" class="soft">Start over</button></div>
   <h3>How to play</h3>
   <ul>
     <li>Drag across the answer, or tap its first letter and then its last. Lines can run in any direction the vault allows.</li>
