@@ -33,7 +33,7 @@ function colours(){const t=THEMES[(S.v-1)%THEMES.length];for(const k of['wall','
 function say(t,cls='',ms=2600){const e=$('say');clearTimeout(sayT);e.textContent=t;e.className=t?'on '+cls:'';if(t&&ms)sayT=setTimeout(()=>e.className='',ms)}
 let shown=0;
 function score(to,ms=700){const a=shown,t0=performance.now();shown=to;if(still||!ms)return void($('score').textContent=to.toLocaleString('en'));
-  const f=t=>{const k=Math.min(1,(t-t0)/ms);$('score').textContent=Math.round(a+(to-a)*(1-Math.pow(1-k,3))).toLocaleString('en');if(k<1&&shown==to)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/ms));$('score').textContent=Math.round(a+(to-a)*(1-Math.pow(1-k,3))).toLocaleString('en');if(k<1&&shown==to)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function hud(pop){const v=V(),d=Object.keys(v.log).length;$('vno').textContent='Vault '+S.v;$('pips').setAttribute('aria-label',`${d} of ${v.qs.length} bolts pulled`);
   $('pips').innerHTML=v.qs.map((_,i)=>`<i class="${i<d?'on':''}${pop&&i==d-1?' pop':''}"></i>`).join('');
   const m=E.times(S.streak);$('streak').hidden=S.streak<1;$('streak').textContent='×'+m;$('streak').title=`${S.streak} in a row without a hint`;if(pop&&!still)$('streak').animate([{transform:'scale(1.5) rotate(-8deg)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,1.6,.5,1)'})}
