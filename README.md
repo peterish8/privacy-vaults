@@ -1,6 +1,6 @@
 # Privacy vaults
 
-A 3D word search about data privacy. **[Play it here](https://privacy-vaults.vercel.app)**
+A 3D word search about data privacy. **[Play it here](https://peterish8.github.io/privacy-vaults/)**
 
 ![A blue vault door whose face is a grid of letter tiles](og.png)
 
@@ -30,7 +30,7 @@ python3 -m http.server 8000
 | `scene.js` | Everything in 3D |
 | `sound.js` | The sounds, made in the browser |
 | `main.js` | Screens, input and saving |
-| `vercel.json` | Hosting settings and security headers |
+| `vercel.json` | Settings for hosting it on Vercel |
 
 To add a question, copy a line in `questions.js` and change it. Answers can have up to 20 letters.
 
