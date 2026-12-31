@@ -34,6 +34,8 @@ python3 -m http.server 8000
 
 To add a question, copy a line in `questions.js` and change it. Answers can have up to 20 letters.
 
+The site runs on GitHub Pages. A push to `main` updates it.
+
 ## Credits
 
 - [three.js](https://threejs.org) r160, MIT licence, in `lib/`
