@@ -1,0 +1,73 @@
+// Every question in the game. a = the answer, d = how hard the idea is (1 to 3), q = the question,
+// n = what to remember, r = where it comes from, s = 1 when the spelling needs a nudge, c = 1 for the core ideas asked first.
+window.QUESTIONS=[
+// the seven principles
+{a:'Data minimisation',d:1,c:1,s:1,q:'Which privacy principle says you should collect only the personal data you actually need, and nothing extra?',n:'Data has to be adequate, relevant and limited to what the purpose needs.',r:'GDPR, Article 5(1)(c)'},
+{a:'Storage limitation',d:1,c:1,q:"Which principle says personal data that identifies people shouldn't be kept for longer than it's needed?",n:'Once the purpose is over, delete the data or stop it from identifying anyone. Archiving and research get some extra room.',r:'GDPR, Article 5(1)(e)'},
+{a:'Purpose limitation',d:1,c:1,q:'You give a shop your number for a delivery, and it reuses the number for something unrelated. Which principle is meant to stop that?',n:"Data collected for one stated reason can't be reused in a way that clashes with it.",r:'GDPR, Article 5(1)(b)'},
+{a:'Accuracy',d:1,c:1,q:'Which principle says personal data must be correct and, where necessary, kept up to date?',n:'Wrong data should be fixed or erased without delay.',r:'GDPR, Article 5(1)(d)'},
+{a:'Transparency',d:2,c:1,q:'Which principle, named alongside lawfulness and fairness, says people should be able to see how their data is used?',n:'Lawfulness, fairness and transparency together make up the first principle.',r:'GDPR, Article 5(1)(a)'},
+{a:'Lawfulness',d:2,q:'The very first principle has three parts: fairness, transparency and which other one, about having a valid legal reason?',n:'Article 6 lists six legal reasons. At least one has to apply.',r:'GDPR, Articles 5(1)(a) and 6'},
+{a:'Accountability',d:2,c:1,q:'Which principle says an organisation must follow the data protection rules and also be able to prove it?',n:'The controller is responsible for the other principles and has to show that it follows them.',r:'GDPR, Article 5(2)'},
+{a:'Integrity',d:2,q:'The security principle pairs two words. One is confidentiality. Which other one means that data stays whole and unaltered?',n:'It guards against accidental loss, destruction and damage, as well as unlawful use.',r:'GDPR, Article 5(1)(f)'},
+{a:'Confidentiality',d:2,q:'Only the people who are allowed to see the data can see it. What is that security quality called?',n:"It's named in the security principle, right beside integrity.",r:'GDPR, Articles 5(1)(f) and 32'},
+// rights
+{a:'Right to be forgotten',d:1,c:1,q:'The right to have your personal data erased has a famous nickname. What is it?',n:'It applies on certain grounds, for example when the data is no longer needed.',r:'GDPR, Article 17'},
+{a:'Erasure',d:1,q:'What is the formal, one-word name for having your personal data deleted on request?',n:"India's DPDP Act uses the same word for it.",r:'GDPR, Article 17, and DPDP Act, section 12'},
+{a:'Access',d:1,q:'You ask a company whether it holds data about you, and for a copy of it. Which right are you using? The right of what?',n:'You can also ask why they use it and how long they plan to keep it.',r:'GDPR, Article 15'},
+{a:'Rectification',d:2,q:'Your surname is wrong in a company’s records. Which right, in formal legal language, lets you have it corrected?',n:'It covers completing data that is incomplete, too.',r:'GDPR, Article 16'},
+{a:'Data portability',d:2,c:1,q:'Which right lets you get your data from one service in a machine-readable format and take it to another?',n:'It covers data that you gave to the service yourself.',r:'GDPR, Article 20'},
+{a:'Restriction',d:3,q:'You dispute some data, so the company must hold it but mostly stop using it for now. This is the right to what of processing?',n:'The stored data is marked so that its later use is limited.',r:'GDPR, Articles 4(3) and 18'},
+{a:'Object',d:2,q:'You tell a company to stop using your data for direct marketing, and it has to stop. You used your right to do what?',n:'For direct marketing, this right has no exceptions.',r:'GDPR, Article 21'},
+{a:'Human intervention',d:3,q:'A computer alone turned down your loan. What can you ask for so that a real person steps in?',n:'You can also give your side and contest the decision.',r:'GDPR, Article 22(3)'},
+// kinds of data
+{a:'Personal data',d:1,c:1,q:'Any information that relates to a person who can be identified is called what?',n:'A name, an ID number, a location or an online identifier can all count.',r:'GDPR, Article 4(1)'},
+{a:'Biometric data',d:1,c:1,q:'Fingerprints and face scans that can confirm exactly who you are belong to which type of personal data?',n:'It comes from technical processing of your body or behaviour, and it can identify you uniquely.',r:'GDPR, Article 4(14)'},
+{a:'Genetic data',d:2,q:'A lab tests your saliva and learns about traits you inherited. What type of personal data is that?',n:'It usually comes from analysing a biological sample.',r:'GDPR, Article 4(13)'},
+{a:'Health data',d:1,q:'Your medical reports and prescriptions are which type of personal data?',n:'It covers physical and mental health, and the care you receive.',r:'GDPR, Article 4(15)'},
+{a:'Location data',d:1,q:'Your phone’s GPS trail shows where you have been. What type of data is it?',n:'The GDPR names it as one of the things that can identify a person.',r:'GDPR, Article 4(1)'},
+{a:'Special categories',d:3,q:'Health, religion, political opinions and similar sensitive data get extra protection. What does the GDPR call this group?',n:'Using them is banned unless one of the listed exceptions applies.',r:'GDPR, Article 9'},
+{a:'Metadata',d:2,q:'A photo file also records when, where and on which camera it was taken. What is this “data about data” called?',n:'It can say as much about you as the picture does.',r:'NIST glossary'},
+{a:'Cookies',d:1,q:'Which small files, named after a snack, do websites save in your browser to recognise you?',n:'The GDPR lists their identifiers among the online traces that can be used to identify people.',r:'GDPR, Recital 30'},
+{a:'Filing system',d:3,q:'Paper records count too, if they sit in a structured set that you can search. What does the GDPR call that set?',n:'It can be in one place or spread over several.',r:'GDPR, Article 4(6)'},
+// who is who
+{a:'Data subject',d:1,c:1,q:'In the GDPR, what is the name for the person the data is about?',n:"India's DPDP Act calls the same person a data principal.",r:'GDPR, Article 4(1)'},
+{a:'Data principal',d:2,c:1,q:"In India's DPDP Act, what is the name for the person the data is about?",n:'The GDPR calls the same person a data subject.',r:'DPDP Act, section 2(j)'},
+{a:'Controller',d:2,c:1,q:'In the GDPR, what is the name for whoever decides why and how personal data is processed?',n:"India's DPDP Act calls this role the data fiduciary.",r:'GDPR, Article 4(7)'},
+{a:'Data fiduciary',d:2,c:1,q:"In India's DPDP Act, what is the name for whoever decides why and how personal data is processed?",n:'The GDPR calls this role the controller.',r:'DPDP Act, section 2(i)'},
+{a:'Processor',d:2,q:'In the GDPR, a payroll firm that handles staff data only on another company’s behalf is called what?',n:'It acts for the controller, and it needs to give sufficient guarantees.',r:'GDPR, Articles 4(8) and 28'},
+{a:'Recipient',d:3,q:'What does the GDPR call anyone that personal data is disclosed to?',n:'Public authorities running a particular inquiry are left out of this.',r:'GDPR, Article 4(9)'},
+{a:'Joint controllers',d:3,q:'Two companies decide together why and how to use the same data. What are they called?',n:'They have to agree openly on who does what.',r:'GDPR, Article 26'},
+{a:'Representative',d:3,q:'A company outside the EU that falls under the GDPR usually has to name someone inside the EU to act for it. What is that role called?',n:'The appointment has to be in writing.',r:'GDPR, Articles 4(17) and 27'},
+{a:'Consent manager',d:3,q:"In India's DPDP Act, who is the registered go-between where you can give, review and withdraw your permissions in one place?",n:'It is registered with the Data Protection Board.',r:'DPDP Act, section 2(g)'},
+{a:'Children',d:1,q:"India's DPDP Act generally bans tracking and targeted ads aimed at whom?",n:'In that Act, it means anyone under 18.',r:'DPDP Act, sections 2(f) and 9(3)'},
+// using data
+{a:'Processing',d:1,q:'Collecting, storing, sharing, even deleting personal data. What one word covers all of it?',n:'Almost anything you do with personal data counts.',r:'GDPR, Article 4(2)'},
+{a:'Profiling',d:2,c:1,q:'Software automatically analyses your data to predict things like your interests, health or behaviour. What is this called?',n:'It covers work performance, money, location and movements too.',r:'GDPR, Article 4(4)'},
+{a:'Consent',d:1,c:1,q:"What do we call a person's free, specific, informed and unambiguous “yes” to the use of their data?",n:'It takes a clear action, so silence is not a yes.',r:'GDPR, Article 4(11), and DPDP Act, section 6'},
+{a:'Withdraw',d:1,q:'You said yes to an app using your data. At any time, you can do what with that yes?',n:'It should be as easy as saying yes was.',r:'GDPR, Article 7(3), and DPDP Act, section 6(4)'},
+{a:'Contract',d:2,q:'A shop needs your address to deliver what you ordered. Which legal reason covers that, without asking for consent?',n:'It also covers steps you ask for before signing up.',r:'GDPR, Article 6(1)(b)'},
+{a:'Legal obligation',d:3,q:'An employer passes salary details to the tax office because the law requires it. Which legal reason is that?',n:'The duty has to come from law, not from a contract.',r:'GDPR, Article 6(1)(c)'},
+{a:'Vital interests',d:3,q:'An unconscious patient’s records are shared to save their life. Which legal reason allows that?',n:'It can protect another person’s life too.',r:'GDPR, Article 6(1)(d)'},
+{a:'Public interest',d:3,q:'A public body uses data for an official task that benefits everyone. Which legal reason is that?',n:'It covers official authority as well.',r:'GDPR, Article 6(1)(e)'},
+{a:'Notice',d:1,q:"Under India's DPDP Act, a request for consent must come with, or after, what kind of message explaining the data use?",n:'It should come before or together with the request.',r:'DPDP Act, section 5'},
+// protecting data
+{a:'Pseudonymisation',d:2,c:1,s:1,q:'Names are swapped for codes, and the key that links them back is kept somewhere separate. What is this called?',n:'It is still personal data, because the key can bring the names back.',r:'GDPR, Article 4(5) and Recital 26'},
+{a:'Anonymisation',d:2,c:1,s:1,q:'Data is changed so that nobody can be identified from it any more. What is this called?',n:'Truly anonymous information falls outside the GDPR.',r:'GDPR, Recital 26'},
+{a:'Encryption',d:1,c:1,q:'A message is scrambled so that only someone with the key can read it. What is this called?',n:'It turns plaintext into ciphertext.',r:'GDPR, Article 32(1)(a), and NIST glossary'},
+{a:'Data breach',d:1,c:1,q:'Someone steals a laptop full of customer records. What is this kind of incident called?',n:'Losing, changing or destroying the data by accident counts too, not only leaks.',r:'GDPR, Article 4(12), and DPDP Act, section 2(u)'},
+{a:'Impact assessment',d:3,q:'Before a risky new project, a company studies how it could affect people’s privacy. What is that study called?',n:'It is needed when the processing is likely to be a high risk to people.',r:'GDPR, Article 35'},
+{a:'Design',d:2,q:'Privacy is built in from the first sketch, not added at the end. This is data protection by what?',n:'It goes hand in hand with data protection by default.',r:'GDPR, Article 25(1)'},
+{a:'Default',d:2,q:'A new app starts on its most private settings before you touch anything. This is data protection by what?',n:'Only the data needed for each purpose should be used unless you choose otherwise.',r:'GDPR, Article 25(2)'},
+{a:'Phishing',d:1,q:'A fake email pretends to be your bank to trick you into giving your details. What is this called?',n:'It works on people, not on machines.',r:'NIST glossary'},
+{a:'Spyware',d:1,q:'What do we call software that is secretly installed to collect information about you?',n:'It is a type of malicious code.',r:'NIST glossary'},
+{a:'Resilience',d:3,q:'Systems should be confidential, have integrity, stay available and also be able to take a hit and recover. What is that last quality?',n:'It is one of the four qualities that the GDPR asks of systems.',r:'GDPR, Article 32(1)(b)'},
+// the system around it
+{a:'Adequacy',d:3,q:'The European Commission rules that a country outside the EU protects data well enough. What kind of decision is this?',n:'Data can then flow there without special permission.',r:'GDPR, Article 45'},
+{a:'Code of conduct',d:3,q:'An industry group writes shared rules that show its members how to apply the GDPR. What is this called?',n:'It can cover things like pseudonymisation and how to handle people’s rights.',r:'GDPR, Article 40'},
+{a:'Certification',d:3,q:'A company passes an official check and earns a data protection seal. What is this process called?',n:'It helps to show that the company follows the rules.',r:'GDPR, Article 42'},
+{a:'Nominate',d:3,q:"India's DPDP Act lets you choose someone to use your data rights if you die or can't act. You have the right to do what?",n:'This right is about death or incapacity.',r:'DPDP Act, section 14'},
+{a:'Grievance',d:2,q:"In India's DPDP Act, what is the formal word for a complaint that a company must give you an easy way to raise?",n:'You try the company first, then the Data Protection Board.',r:'DPDP Act, section 13'}
+];
+// Small extra words. One hides in every grid, with no question for it.
+window.SECRETS=['VAULT','SECRET','CIPHER','SHRED','LOCKED','KEYHOLE','MASKED','PRIVATE','SEALED','HIDDEN'];

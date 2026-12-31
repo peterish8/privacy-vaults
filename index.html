@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy vaults</title>
+<meta name="description" content="A 3D word search about data privacy. Answer the question, find the word, pull back the bolts and open the vault. 60 questions on the GDPR and India's DPDP Act. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy vaults">
+<meta property="og:description" content="Every vault door is a word search. Answer the privacy question, find the word and pull back the bolts.">
+<meta property="og:url" content="https://privacy-vaults.vercel.app/">
+<meta property="og:image" content="https://privacy-vaults.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blue vault door whose face is a grid of letter tiles, next to the title Privacy vaults">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b48d8">
+<link rel="canonical" href="https://privacy-vaults.vercel.app/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/rethink-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="flat">
+<div id="stage"></div>
+<div id="board" hidden>
+  <div id="grid" role="grid" tabindex="0" aria-label="Letter grid. Arrow keys move, Enter marks the first and last letter, Escape cancels."></div>
+</div>
+
+<header id="hud" hidden>
+  <div class="chip" id="vno"></div>
+  <div class="chip" id="pips" role="img"></div>
+  <div class="chip right" id="streak" hidden></div>
+  <div class="chip" id="score" aria-label="Score">0</div>
+  <button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div id="say" role="status"></div>
+
+<section id="card" hidden aria-live="polite">
+  <div id="ask"><p id="q"></p><div class="row"><p id="len"></p><button id="hint" class="soft">Hint</button></div></div>
+  <button id="got" hidden><span id="gota"></span><span id="gotn"></span><span id="gotr"></span></button>
+</section>
+
+<section id="start">
+  <div>
+    <h1>Privacy vaults</h1>
+    <p>Every vault door is a word search. Answer the privacy question, find the word in the letters, and pull back a bolt. Pull them all and the door swings open.</p>
+    <div class="row"><button id="play">Play</button><button id="snd" class="soft" aria-pressed="true">Sound on</button></div>
+    <p id="load" role="status"></p>
+  </div>
+</section>
+
+<section id="end" hidden aria-labelledby="endh">
+  <h2 id="endh" tabindex="-1"></h2>
+  <div id="stars" role="img"></div>
+  <p id="keep"></p>
+  <dl id="stats"></dl>
+  <p id="nextup"></p>
+  <div class="row"><button id="next">Next vault</button><button id="review" class="soft">What I learned</button></div>
+</section>
+<div id="wipe"></div>
+
+<dialog id="dlg" aria-labelledby="dlgh">
+  <div class="top"><h2 id="dlgh">Menu</h2><button id="shut" class="soft">Close</button></div>
+  <div class="row" id="opts"><button id="snd2" class="soft" aria-pressed="true">Sound on</button><button id="v3d" class="soft" aria-pressed="true">3D view on</button><button id="reset" class="soft">Start over</button></div>
+  <h3>How to play</h3>
+  <ul>
+    <li>Drag across the answer, or tap its first letter and then its last. Lines can run in any direction the vault allows.</li>
+    <li>Answers with two or more words have no spaces. Spelling is British, so it's minimisation, not minimization.</li>
+    <li>Answers in a row without a hint build a streak, up to three times the points.</li>
+    <li>One secret word hides in every grid. It has no question.</li>
+    <li>The next vault depends on how you did. Quick, clean finds make it bigger. Lots of hints or wrong picks make it smaller.</li>
+    <li>On a keyboard: arrow keys move, Enter marks the first and last letter, Escape cancels.</li>
+  </ul>
+  <h3>Keepsakes</h3>
+  <div id="shelf"></div>
+  <h3 id="bookh">Notebook</h3>
+  <div id="bar"><i></i></div>
+  <ul id="book"></ul>
+  <p class="foot">Based on the EU's GDPR (Regulation 2016/679), India's Digital Personal Data Protection (DPDP) Act, 2023, and the NIST glossary. A learning game, not legal advice. Your progress stays in this browser.</p>
+</dialog>
+
+<script src="questions.js"></script>
+<script src="engine.js"></script>
+<script src="sound.js"></script>
+<script src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
